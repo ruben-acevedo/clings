@@ -1,6 +1,6 @@
 # What the course teaches
 
-clings has 66 exercises in 10 modules. This page lists, exercise by
+clings is organized in modules. This page lists, exercise by
 exercise, what is taught and what you do. The explanation of each topic
 is in the mini-lesson at the top of the exercise file itself.
 

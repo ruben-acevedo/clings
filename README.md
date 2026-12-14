@@ -1,9 +1,9 @@
-<p align="center"><img src="assets/banners/paper.svg" alt="clings: learn C by fixing 66 small, broken programs" width="100%"></p>
+<p align="center"><img src="assets/banners/mascot.svg" alt="clings: learn C by fixing small, broken programs. A gecko mascot catches a bug." width="100%"></p>
 
 # clings
 
 A C course made of exercises, in the style of [rustlings](https://github.com/rust-lang/rustlings):
-66 small programs, broken or incomplete, for you to fix. It starts at
+small programs, broken or incomplete, for you to fix. It starts at
 "Hello, world", goes through writing an interpreter for a mini language and
 your own command-line tools, and ends with advanced topics such as atomics,
 custom allocators and UTF-8.
