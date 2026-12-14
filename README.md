@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banners/paper.svg" alt="clings: learn C by fixing 66 small, broken programs" width="100%"></p>
+
 # clings
 
 A C course made of exercises, in the style of [rustlings](https://github.com/rust-lang/rustlings):
