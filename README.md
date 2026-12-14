@@ -1,94 +1,94 @@
 # clings
 
-Um curso de C por exercícios, no estilo [rustlings](https://github.com/rust-lang/rustlings):
-53 programas pequenos, quebrados ou incompletos, para você consertar. Começa no
-"Olá, mundo" e termina com você escrevendo um interpretador de uma mini linguagem.
+A C course made of exercises, in the style of [rustlings](https://github.com/rust-lang/rustlings):
+53 small programs, broken or incomplete, for you to fix. It starts at
+"Hello, world" and ends with you writing an interpreter for a mini language.
 
-Cada exercício traz uma **mini-lição** no topo do arquivo, uma **tarefa** e
-**testes** (`assert`) que dizem se você acertou. Um exercício só usa o que os
-anteriores ensinaram.
+Each exercise has a **mini-lesson** at the top of the file, a **task** and
+**tests** (`assert`) that tell you whether you got it right. An exercise only
+uses what the previous ones taught.
 
-O conteúdo completo, exercício por exercício, está em [CONTEUDO.md](CONTEUDO.md).
+The full contents, exercise by exercise, are in [CONTENTS.md](CONTENTS.md).
 
-## Instalação
+## Installation
 
-Você precisa de `git`, `gcc` e `bash`.
+You need `git`, `gcc` and `bash`.
 
 - **Linux (Debian/Ubuntu):** `sudo apt install git gcc`
-- **Windows:** instale o [WSL](https://learn.microsoft.com/windows/wsl/install) e siga as instruções de Linux dentro dele.
-- **macOS:** o `gcc` que vem com o sistema é, na verdade, o clang. O curso foi
-  testado só com o gcc de verdade no Linux; no macOS alguns exercícios podem
-  mostrar mensagens diferentes das descritas nas lições.
+- **Windows:** install [WSL](https://learn.microsoft.com/windows/wsl/install) and follow the Linux instructions inside it.
+- **macOS:** the `gcc` that ships with the system is actually clang. The course
+  was only tested with real gcc on Linux; on macOS some exercises may show
+  messages different from the ones described in the lessons.
 
-Depois, baixe o curso:
+Then download the course:
 
 ```sh
 git clone https://github.com/ruben-acevedo/clings.git
 cd clings
 ```
 
-## Como usar
+## How to use it
 
 ```sh
-./clings.sh          # compila e roda o exercício atual, mostrando o que falta
-./clings.sh dica     # mostra as dicas do exercício atual
-./clings.sh lista    # mostra seu progresso
+./clings.sh          # compiles and runs the current exercise, showing what is left
+./clings.sh hint     # shows the hints for the current exercise
+./clings.sh list     # shows your progress
 ```
 
-O ciclo é sempre o mesmo:
+The cycle is always the same:
 
-1. Rode `./clings.sh`. Ele mostra qual é o exercício atual e o erro.
-2. Abra o arquivo em `exercicios/`, **leia a lição** e faça a tarefa.
-3. Rode de novo. Repita até aparecer "Compila e passa!".
-4. Apague a primeira linha do arquivo (`// EU AINDA NAO TERMINEI`) para avançar.
+1. Run `./clings.sh`. It shows which exercise is current and the error.
+2. Open the file in `exercises/`, **read the lesson** and do the task.
+3. Run it again. Repeat until you see "It compiles and passes!".
+4. Delete the first line of the file (`// I AM NOT DONE`) to move on.
 
-Não altere os `assert` nem a função `main` (a não ser que a tarefa peça): eles
-são o teste.
+Do not change the `assert`s or the `main` function (unless the task asks you
+to): they are the test.
 
-## Como ler os erros
+## How to read the errors
 
-- **Erro de compilação** (`arquivo.c:18:5: error: ...`): o gcc diz arquivo,
-  linha e coluna. Conserte sempre o **primeiro** erro; os outros costumam ser
-  consequência dele. Os exercícios compilam com todos os avisos ligados e
-  tratados como erro: em C, aviso do compilador quase sempre é bug.
-- **`Assertion ... failed`**: compilou, mas o resultado está errado. A mensagem
-  mostra a linha do teste que falhou.
-- **`AddressSanitizer` / `LeakSanitizer` / `runtime error`**: seu programa
-  mexeu em memória que não devia, esqueceu um `free` ou fez uma conta
-  inválida. Procure no relatório a primeira linha que cita o seu arquivo: é
-  onde aconteceu. Em C esses bugs costumam passar em silêncio; aqui os
-  detectores estão sempre ligados para você aprender a não cometê-los.
+- **Compile error** (`file.c:18:5: error: ...`): gcc tells you the file,
+  line and column. Always fix the **first** error; the others are usually a
+  consequence of it. The exercises compile with all warnings turned on and
+  treated as errors: in C, a compiler warning is almost always a bug.
+- **`Assertion ... failed`**: it compiled, but the result is wrong. The message
+  shows the line of the test that failed.
+- **`AddressSanitizer` / `LeakSanitizer` / `runtime error`**: your program
+  touched memory it should not have, forgot a `free` or did an invalid
+  calculation. Look in the report for the first line that mentions your file:
+  that is where it happened. In C these bugs usually go unnoticed; here the
+  detectors are always on so you learn not to make them.
 
-Travou? Use `./clings.sh dica`. Ainda travado? Coloque `printf` no código para
-ver os valores. Em último caso, há uma solução de cada exercício em
-`gabarito/`. Mas tente de verdade antes: é quebrando a cabeça que se aprende.
-Depois de passar, vale comparar sua solução com a do gabarito.
+Stuck? Use `./clings.sh hint`. Still stuck? Put `printf`s in the code to see
+the values. As a last resort, there is a solution for each exercise in
+`solutions/`. But really try first: struggling with it is how you learn.
+After passing, it is worth comparing your solution with the one in `solutions/`.
 
-## Roteiro
+## Roadmap
 
-| Módulo | Exercícios | Assunto |
+| Module | Exercises | Topic |
 |---|---|---|
-| 1 | 01 a 11 | Fundamentos |
-| 2 | 12 a 20 | Ponteiros, arrays e strings |
-| 3 | 21 a 25 | Tipos compostos |
-| 4 | 26 a 32 | Memória dinâmica |
-| 5 | 33 a 37 | Funções avançadas e pré-processador |
-| 6 | 38 a 42 | Erros e arquivos |
-| 7 | 43 e 44 | Organização de código |
-| 8 | 45 a 53 | Estruturas de dados e projeto final |
+| 1 | 01 to 11 | Fundamentals |
+| 2 | 12 to 20 | Pointers, arrays and strings |
+| 3 | 21 to 25 | Compound types |
+| 4 | 26 to 32 | Dynamic memory |
+| 5 | 33 to 37 | Advanced functions and the preprocessor |
+| 6 | 38 to 42 | Errors and files |
+| 7 | 43 and 44 | Code organization |
+| 8 | 45 to 53 | Data structures and final project |
 
-O detalhe de cada exercício está em [CONTEUDO.md](CONTEUDO.md).
+The details of each exercise are in [CONTENTS.md](CONTENTS.md).
 
-Os módulos 1 a 4 são a base: vá com calma, principalmente em ponteiros (12 a
-16) e memória (26 a 32). É ali que C deixa de ser "só mais uma linguagem". Do
-45 em diante os exercícios são maiores: você constrói, do zero, as peças de
-que programas grandes são feitos.
+Modules 1 to 4 are the foundation: take it slow, especially with pointers (12 to
+16) and memory (26 to 32). That is where C stops being "just another language".
+From 45 onward the exercises are bigger: you build, from scratch, the pieces
+large programs are made of.
 
-## Para quem mantém o curso
+## For course maintainers
 
-- Um exercício é um arquivo `exercicios/NN_nome.c`, ou uma pasta
-  `exercicios/NN_nome/` cujos `.c` são compilados juntos. A ordem é a alfabética.
-- As dicas são as linhas que começam com `// DICA: `.
-- Todo exercício tem a solução, com o mesmo nome, em `gabarito/`.
-- `./clings.sh verifica` confere que todo gabarito passa e que todo exercício
-  começa falhando. Rode depois de qualquer mudança.
+- An exercise is a file `exercises/NN_name.c`, or a folder
+  `exercises/NN_name/` whose `.c` files are compiled together. The order is alphabetical.
+- The hints are the lines starting with `// HINT: `.
+- Every exercise has its solution, with the same name, in `solutions/`.
+- `./clings.sh verify` checks that every solution passes and that every exercise
+  starts out failing. Run it after any change.
