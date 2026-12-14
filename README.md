@@ -1,8 +1,10 @@
 # clings
 
 A C course made of exercises, in the style of [rustlings](https://github.com/rust-lang/rustlings):
-53 small programs, broken or incomplete, for you to fix. It starts at
-"Hello, world" and ends with you writing an interpreter for a mini language.
+66 small programs, broken or incomplete, for you to fix. It starts at
+"Hello, world", goes through writing an interpreter for a mini language and
+your own command-line tools, and ends with advanced topics such as atomics,
+custom allocators and UTF-8.
 
 Each exercise has a **mini-lesson** at the top of the file, a **task** and
 **tests** (`assert`) that tell you whether you got it right. An exercise only
@@ -12,9 +14,9 @@ The full contents, exercise by exercise, are in [CONTENTS.md](CONTENTS.md).
 
 ## Installation
 
-You need `git`, `gcc` and `bash`.
+You need `git`, `gcc`, `make` and `bash`.
 
-- **Linux (Debian/Ubuntu):** `sudo apt install git gcc`
+- **Linux (Debian/Ubuntu):** `sudo apt install git gcc make`
 - **Windows:** install [WSL](https://learn.microsoft.com/windows/wsl/install) and follow the Linux instructions inside it.
 - **macOS:** the `gcc` that ships with the system is actually clang. The course
   was only tested with real gcc on Linux; on macOS some exercises may show
@@ -76,18 +78,22 @@ After passing, it is worth comparing your solution with the one in `solutions/`.
 | 6 | 38 to 42 | Errors and files |
 | 7 | 43 and 44 | Code organization |
 | 8 | 45 to 53 | Data structures and final project |
+| 9 | 54 to 58 | C for real programs |
+| 10 | 59 to 66 | Advanced C |
 
 The details of each exercise are in [CONTENTS.md](CONTENTS.md).
 
 Modules 1 to 4 are the foundation: take it slow, especially with pointers (12 to
 16) and memory (26 to 32). That is where C stops being "just another language".
 From 45 onward the exercises are bigger: you build, from scratch, the pieces
-large programs are made of.
+large programs are made of. Module 9 turns that into real command-line tools,
+and module 10 covers what separates intermediate from advanced C.
 
 ## For course maintainers
 
 - An exercise is a file `exercises/NN_name.c`, or a folder
-  `exercises/NN_name/` whose `.c` files are compiled together. The order is alphabetical.
+  `exercises/NN_name/` whose `.c` files are compiled together (or built with
+  `make`, if the folder has a `Makefile`). The order is alphabetical.
 - The hints are the lines starting with `// HINT: `.
 - Every exercise has its solution, with the same name, in `solutions/`.
 - `./clings.sh verify` checks that every solution passes and that every exercise

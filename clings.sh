@@ -11,10 +11,14 @@ CFLAGS="-std=c11 -Wall -Wextra -Werror -g -pthread -fsanitize=address,undefined 
 BIN=$(mktemp); trap 'rm -f "$BIN"' EXIT
 mode="${1:-}"
 
-# $1 = a .c file, or a folder with several .c files (multi-file exercises)
+# $1 = a .c file, or a folder with several .c files (multi-file exercises; built with make if it has a Makefile)
 passes() {
   local sources=("$1"); [ -d "$1" ] && sources=("$1"/*.c)
-  gcc $CFLAGS "${sources[@]}" -o "$BIN" 2>&1 || return 1
+  if [ -f "$1/Makefile" ]; then
+    make -s -B -C "$1" OUT="$BIN" CFLAGS="$CFLAGS" 2>&1 || return 1
+  else
+    gcc $CFLAGS "${sources[@]}" -o "$BIN" 2>&1 || return 1
+  fi
   # subshell with stderr discarded: hides bash's "Aborted" notice (the program's output goes to stdout)
   ( ASAN_OPTIONS=detect_leaks=1 timeout 20 "$BIN" 2>&1; exit $? ) 2>/dev/null
 }

@@ -1,13 +1,13 @@
 # What the course teaches
 
-clings has 53 exercises in 8 modules. This page lists, exercise by
+clings has 66 exercises in 10 modules. This page lists, exercise by
 exercise, what is taught and what you do. The explanation of each topic
 is in the mini-lesson at the top of the exercise file itself.
 
 When you finish, you will have written from scratch: a dynamic vector, a linked list,
 a string builder, a hash table, a binary search tree, a
-memory allocator, a multithreaded program and an interpreter for a mini
-language with variables.
+memory allocator, a multithreaded program, an interpreter for a mini
+language with variables, a `grep`, a UTF-8 decoder and a pool allocator.
 
 ## Module 1: Fundamentals (01 to 11)
 
@@ -118,8 +118,36 @@ Bigger exercises, in which you put everything together to build pieces of real p
 | 52 | `calculator` | Grammars, operator precedence, recursive descent parsers | Write an expression **calculator** |
 | 53 | `interpreter` | Open project: variable table, assignment, errors without side effects | Write an **interpreter** with variables, with no skeleton provided |
 
+## Module 9: C for real programs (54 to 58)
+
+What it takes to go from functions checked by `assert` to tools you run in the terminal.
+
+| No. | Exercise | What it teaches | What you do |
+|---|---|---|---|
+| 54 | `command_line_args` | `argc`, `argv`, exit codes, testing a program through a function | Parse the options of a `tail`-like program |
+| 55 | `reading_lines` | Lines longer than the buffer, `fgetc`, `stdin` as a `FILE *` | Write a `read_line` that handles lines of any length |
+| 56 | `signed_unsigned` | Signed/unsigned conversions, integer promotions, `1u << 31` | Fix three bugs that the compiler and UBSan point out |
+| 57 | `makefile` | `make`, rules, object files, pattern rules, `$@` and `$<` | Fix a broken `Makefile` |
+| 58 | `grep` | Project: options, line-by-line reading, case-insensitive search, exit codes | Write a **grep** with `-i`, `-v`, `-n` and `-c` |
+
+## Module 10: Advanced C (59 to 66)
+
+Techniques found in compilers, kernels, game engines and databases.
+
+| No. | Exercise | What it teaches | What you do |
+|---|---|---|---|
+| 59 | `modern_c` | `static_assert`, compound literals, flexible array members, `_Generic` | Fix an assertion, build a string in one `malloc`, write a type-generic macro |
+| 60 | `serialization` | Endianness, portable binary formats, strict aliasing, type punning with `memcpy` | Pack and unpack a struct byte by byte |
+| 61 | `utf8` | Unicode, code points, UTF-8 encoding, rejecting invalid input | Write a **UTF-8 decoder** |
+| 62 | `intrusive_list` | `offsetof`, `container_of`, circular doubly linked lists with a sentinel | Write a kernel-style intrusive list |
+| 63 | `pool_allocator` | Fixed-size allocation, free lists stored inside free memory, `union` | Write a **pool allocator** |
+| 64 | `atomics` | `<stdatomic.h>`, compare-and-swap, `atomic_flag`, spinlocks | Fix a race, write an atomic max and a spinlock |
+| 65 | `setjmp` | `setjmp`, `longjmp`, `volatile`, error recovery in a recursive parser | Make parse errors jump straight back to the top |
+| 66 | `x_macros` | `#`, `##`, X-macros | Generate an enum and its tables from a single list |
+
 ## What is left out
 
-The course covers the C language and the standard library. It does not cover: build
-systems (Makefile, CMake), debuggers (gdb), networking (sockets), system calls
-specific to one operating system, or graphical interfaces.
+The course covers the C language, the standard library, POSIX threads and
+`make`. It does not cover: other build systems (CMake), debuggers (gdb),
+networking (sockets), system calls specific to one operating system, or
+graphical interfaces.

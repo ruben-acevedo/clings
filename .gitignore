@@ -1,1 +1,3 @@
 .ok/
+*.o
+stats_demo
